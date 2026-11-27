@@ -10,10 +10,11 @@ import ScrollMotion from "./components/ScrollMotion";
 import SiteMotion from "./components/SiteMotion";
 import CameraSilhouette from "./components/CameraSilhouette";
 import HeroBeams from "./components/HeroBeams";
-import StackConnections from "./components/StackConnections";
+import ProductStage from "./components/ProductStage";
 import { aichiefProject } from "./aichief-project";
 import { placedProject } from "./placed-project";
 import { waaimoProject } from "./waaimo-project";
+
 const projects = [
   waaimoProject,
   aichiefProject,
@@ -22,6 +23,7 @@ const projects = [
 ];
 const social = data.AboutSection.links;
 const nav = ["About", "Experience", "Projects", "Skills", "Education"];
+
 const Arrow = () => (
   <span aria-hidden="true" className="arrow-icon">
     <svg
@@ -36,11 +38,13 @@ const Arrow = () => (
     </svg>
   </span>
 );
+
 const External = ({ href, children, ...props }) => (
   <a href={href} target="_blank" rel="noopener noreferrer" {...props}>
     {children}
   </a>
 );
+
 function Effects() {
   const { pathname, hash } = useLocation();
   useEffect(() => {
@@ -50,13 +54,14 @@ function Effects() {
   }, [pathname, hash]);
   return null;
 }
+
 function Header() {
   const [open, setOpen] = useState(false);
   const location = useLocation();
   useEffect(() => setOpen(false), [location]);
   return (
     <header className="site-header">
-      <div className="header-inner">
+      <div className="header-shell">
         <Link to="/" className="wordmark" aria-label="Mehroz Farooq, home">
           mehroz<span>.</span>
         </Link>
@@ -66,15 +71,16 @@ function Header() {
           aria-controls="navigation"
           onClick={() => setOpen(!open)}
         >
-          {open ? "Close ×" : "Menu"}
+          {open ? "Close" : "Menu"}
         </button>
         <nav
           id="navigation"
           className={open ? "navigation is-open" : "navigation"}
           aria-label="Main navigation"
         >
-          {nav.map((label) => (
+          {nav.map((label, i) => (
             <Link key={label} to={`/#${label.toLowerCase()}`}>
+              <span className="nav-index">0{i + 1}</span>
               {label}
             </Link>
           ))}
@@ -86,221 +92,193 @@ function Header() {
     </header>
   );
 }
-function Heading({ number, label, title, children }) {
+
+function SectionKicker({ index, label }) {
   return (
-    <div className="section-heading">
-      <div>
-        <p className="eyebrow">
-          <span>{number}</span> / {label}
-        </p>
-        <h2>{title}</h2>
-      </div>
-      {children}
-    </div>
+    <p className="section-kicker">
+      <span>{index}</span>
+      <span className="kicker-rule" aria-hidden="true" />
+      {label}
+    </p>
   );
 }
+
 function Home({ cameraStatus, onEnableCamera }) {
   return (
     <>
-      <section className="hero wrap" id="home">
+      <section className="hero" id="home">
+        <div className="hero-field" aria-hidden="true" />
         <HeroBeams hidden={cameraStatus === "active"} />
-        <div className="hero-copy">
-          <p className="eyebrow hero-intro">
-            <span className="accent-line" />
-            ASSALAM-O-ALAIKUM, I’M MEHROZ
-          </p>
-          <h1>
-            Software engineer.
-            <br />
-            Building for
-            <br />
-            <em>the real world.</em>
+        <div className="hero-mast wrap">
+          <div className="hero-mast-top">
+            <p className="mono-label">Full stack · Lahore · PKT</p>
+            <div className="hero-status">
+              <span className="live-dot" aria-hidden="true" />
+              Building at Xihawks · AIChief
+            </div>
+          </div>
+          <h1 className="hero-brand">
+            mehroz<span>.</span>
           </h1>
-          <p className="hero-description">
-            I’m Mehroz Farooq, a full stack developer in Lahore. I build SaaS
-            applications, ERP systems, and AI-powered products — from the
-            interface to the infrastructure.
-          </p>
-          <div className="hero-actions">
-            <a className="button button-dark" href="#projects">
-              Explore my work <span aria-hidden="true">↓</span>
-            </a>
-            <External className="text-link" href="/Mehroz_Farooq_Resume.pdf">
-              View résumé <Arrow />
-            </External>
-          </div>
-          <div className="hero-social">
-            <External href={social.github}>
-              GitHub <Arrow />
-            </External>
-            <External href={social.linkdin}>
-              LinkedIn <Arrow />
-            </External>
-            <span>Lahore, Pakistan · PKT</span>
-          </div>
-          <div className="camera-invite">
-            {cameraStatus === "active" ? (
-              <p className="camera-note">Your pixel silhouette is on.</p>
-            ) : (
-              <>
-                <button
-                  className="camera-enable"
-                  onClick={onEnableCamera}
-                  disabled={cameraStatus === "loading"}
-                >
-                  {cameraStatus === "loading"
-                    ? "Starting silhouette…"
-                    : "Try your pixel silhouette"}{" "}
-                  <Arrow />
-                </button>
-                <p className="camera-note" role="status">
-                  {cameraStatus === "denied"
-                    ? "Camera access declined. Hero beams are active."
-                    : cameraStatus === "unavailable"
-                      ? "Camera effect unavailable. Hero beams are active."
-                      : "Optional camera effect. No audio, recording, or uploads."}
-                </p>
-              </>
-            )}
+          <div className="hero-mast-bottom">
+            <p className="hero-line">
+              Software for products that ship — SaaS, ERP, and AI systems from
+              the interface to the infrastructure.
+            </p>
+            <div className="hero-actions">
+              <a className="button button-signal" href="#projects">
+                See selected work
+              </a>
+              <External className="button button-ghost" href="/Mehroz_Farooq_Resume.pdf">
+                Résumé <Arrow />
+              </External>
+            </div>
           </div>
         </div>
-        <div className="portrait-area">
-          <div className="portrait-frame">
-            <span className="portrait-label">
-              MEHROZ FAROOQ / FULL STACK DEVELOPER
-            </span>
+        <div className="hero-cinema">
+          <ProductStage
+            className="hero-stage"
+            project={waaimoProject}
+            satellite={aichiefProject}
+          />
+          <div className="hero-cinema-meta wrap">
+            <div className="hero-social">
+              <External href={social.github}>GitHub</External>
+              <External href={social.linkdin}>LinkedIn</External>
+            </div>
+            <p className="mono-label hero-cinema-note">
+              Featured · Waaimo + AIChief
+            </p>
+            <button
+              className="camera-enable"
+              onClick={onEnableCamera}
+              disabled={cameraStatus === "loading" || cameraStatus === "active"}
+            >
+              {cameraStatus === "active"
+                ? "Silhouette on"
+                : cameraStatus === "loading"
+                  ? "Starting…"
+                  : "Pixel silhouette"}
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section className="metrics-band" aria-label="Impact metrics">
+        <div className="wrap metrics-track">
+          {[
+            ["03+", "Years shipping production software"],
+            ["30k+", "Monthly users on AIChief"],
+            ["23s → 500ms", "Critical API response cut"],
+            ["10M+", "Property records cleaned"],
+          ].map(([value, label]) => (
+            <div className="metric-cell" key={value}>
+              <strong>{value}</strong>
+              <span>{label}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="about-block" id="about">
+        <div className="about-statement">
+          <div className="wrap">
+            <SectionKicker index="01" label="About" />
+            <h2 className="about-display">
+              <span className="about-display-line">Build for the problem,</span>
+              <span className="about-display-line about-display-accent">
+                not the stack fashion.
+              </span>
+            </h2>
+          </div>
+        </div>
+        <div className="wrap about-dossier">
+          <figure className="about-portrait">
             <img
               src={data.HeroSection.img}
               alt="Mehroz Farooq"
               width="886"
               height="1184"
-              fetchPriority="high"
+              loading="lazy"
             />
-            <span className="portrait-caption">
-              Thoughtful code.
-              <br />
-              Real-world impact.
-            </span>
-          </div>
-          <div className="portrait-note">
-            <span className="portrait-asterisk" aria-hidden="true">
-              <svg
-                viewBox="0 0 32 32"
-                width="25"
-                height="25"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-              >
-                <path d="M16 2v28M2 16h28M6 6l20 20M6 26 26 6" />
-              </svg>
-            </span>{" "}
-            From the first idea to production.
-          </div>
-        </div>
-      </section>
-      <div className="impact-band">
-        <div className="wrap impact-grid">
-          <div>
-            <strong>
-              3+ <span>years</span>
-            </strong>
-            <p>Building production applications</p>
-          </div>
-          <div>
-            <strong>30k+</strong>
-            <p>Monthly users at AIChief</p>
-          </div>
-          <div>
-            <strong>
-              23s <span>→</span> &lt;500ms
-            </strong>
-            <p>Critical API response time</p>
-          </div>
-          <div>
-            <strong>10M+</strong>
-            <p>Property records cleaned</p>
-          </div>
-        </div>
-      </div>
-      <section className="section wrap" id="about">
-        <div className="about-grid">
-          <div>
-            <p className="eyebrow">
-              <span>01</span> / A LITTLE ABOUT ME
-            </p>
-            <h2>
-              Good software starts
-              <br />
-              with understanding
-              <br />
-              <em>the problem.</em>
-            </h2>
-          </div>
-          <div className="about-copy">
+            <figcaption>
+              <span className="mono-label">Portrait</span>
+              <strong>Mehroz Farooq</strong>
+            </figcaption>
+          </figure>
+          <div className="about-narrative">
             <p className="lead">
-              I build across the stack, with a particular interest in
-              performance, system design, and the details that make a product
-              feel right.
+              I work across React and Next.js interfaces, Node backends, APIs,
+              and data layers — with caching and queues when reliability
+              matters.
             </p>
             <p>
-              Over the past 3+ years, I’ve built and contributed to SaaS
-              applications, ERP systems, web scrapers, tool directories, and
-              chatbots. I work across React and Next.js interfaces, Node.js
-              backends, API integrations, and database design, with caching and
-              background processing to support reliable applications.
-            </p>
-            <p>
-              Currently, I’m a Full Stack Developer at Xihawks, working on
-              AIChief, and pursuing an MS in Artificial Intelligence at UMT
-              Lahore. I enjoy owning features end to end, reviewing code, and
-              helping other developers grow.
+              Over 3+ years I’ve shipped SaaS products, ERP systems, scrapers,
+              directories, and chatbots. Today I’m a Full Stack Developer at
+              Xihawks on AIChief, and I’m pursuing an MS in Artificial
+              Intelligence at UMT Lahore.
             </p>
             <External className="text-link" href={social.linkdin}>
-              More about my journey <Arrow />
+              LinkedIn profile <Arrow />
             </External>
           </div>
+          <aside className="about-rail" aria-label="Quick facts">
+            <div>
+              <span className="mono-label">Now</span>
+              <p>Xihawks · AIChief</p>
+            </div>
+            <div>
+              <span className="mono-label">Study</span>
+              <p>MS AI · UMT Lahore</p>
+            </div>
+            <div>
+              <span className="mono-label">Focus</span>
+              <p>Performance · systems</p>
+            </div>
+            <div>
+              <span className="mono-label">Base</span>
+              <p>Lahore, Pakistan</p>
+            </div>
+          </aside>
         </div>
       </section>
-      <section className="section section-tint" id="experience">
+
+      <section className="block experience-block" id="experience">
         <div className="wrap">
-          <Heading
-            number="02"
-            label="WHERE I’VE CONTRIBUTED"
-            title="Experience that adds up."
-          >
+          <div className="block-head">
+            <div>
+              <SectionKicker index="02" label="Experience" />
+              <h2>Roles where the work compounded.</h2>
+            </div>
             <External className="text-link" href="/Mehroz_Farooq_Resume.pdf">
               Full résumé <Arrow />
             </External>
-          </Heading>
-          <div className="timeline">
+          </div>
+          <div className="experience-stack">
             {profile.experience.map((job, i) => (
-              <article className="timeline-row" key={job.company}>
-                <div className="timeline-date">
-                  <span
-                    className={
-                      i === 0 ? "timeline-dot current" : "timeline-dot"
-                    }
-                  />
-                  {job.date}
-                  {i === 0 && (
-                    <span className="current-label">CURRENT ROLE</span>
-                  )}
+              <article className="experience-plate" key={job.company}>
+                <div className="experience-meta">
+                  <span className="experience-index mono-label">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <p className="experience-date">{job.date}</p>
+                  {i === 0 && <span className="live-pill">Current</span>}
                 </div>
-                <div className="timeline-content">
+                <div className="experience-body">
                   <h3>{job.role}</h3>
-                  <p className="company">
-                    {job.company} <span>· {job.location}</span>
+                  <p className="experience-company">
+                    {job.company}
+                    <span> · {job.location}</span>
                   </p>
                   {job.projectId && (
                     <Link
                       className="text-link"
                       to={`/project/${job.projectId}`}
                     >
-                      Explore {job.projectTitle || "project"} <Arrow />
+                      Case study: {job.projectTitle || "project"} <Arrow />
                     </Link>
                   )}
-                  <ul>
+                  <ul className="experience-points">
                     {job.points.map((point) => (
                       <li key={point}>{point}</li>
                     ))}
@@ -311,40 +289,40 @@ function Home({ cameraStatus, onEnableCamera }) {
           </div>
         </div>
       </section>
-      <section className="section wrap" id="projects">
-        <Heading
-          number="03"
-          label="SELECTED WORK"
-          title="Ideas, brought to life."
-        >
-          <Link className="text-link" to="/projects">
-            All {projects.length} projects <Arrow />
-          </Link>
-        </Heading>
-        <ProjectList projects={projects} />
-      </section>
-      <section className="section section-tint" id="skills">
+
+      <section className="block projects-block" id="projects">
         <div className="wrap">
-          <Heading
-            number="04"
-            label="MY TOOLKIT"
-            title="The right tools. Solid foundations."
-          >
-            <p className="section-aside">
-              Technologies I use to take products
-              <br />
-              from an idea to production.
+          <div className="block-head">
+            <div>
+              <SectionKicker index="03" label="Selected work" />
+              <h2>Products in the wild.</h2>
+            </div>
+            <Link className="text-link" to="/projects">
+              All {projects.length} projects <Arrow />
+            </Link>
+          </div>
+          <ProjectList projects={projects} />
+        </div>
+      </section>
+
+      <section className="block skills-block" id="skills">
+        <div className="wrap">
+          <div className="block-head invert">
+            <div>
+              <SectionKicker index="04" label="Toolkit" />
+              <h2>Tools I reach for when shipping.</h2>
+            </div>
+            <p className="block-aside">
+              Frontend to infrastructure — chosen for the job, not the trend.
             </p>
-          </Heading>
-          <StackConnections />
-          <div className="skills-grid">
+          </div>
+          <div className="skills-mosaic">
             {profile.skills.map((group, i) => (
-              <article className="skill-group" key={group.title}>
-                <div className="skill-category-marker">
-                  <ToolkitIcon name={group.title} category />
-                  <span className="skill-number">0{i + 1}</span>
-                </div>
-                <h3>{group.title}</h3>
+              <article className="skill-panel" key={group.title}>
+                <header>
+                  <span className="mono-label">0{i + 1}</span>
+                  <h3>{group.title}</h3>
+                </header>
                 <ul>
                   {group.items.map((skill) => (
                     <li key={skill}>
@@ -358,86 +336,76 @@ function Home({ cameraStatus, onEnableCamera }) {
           </div>
         </div>
       </section>
-      <section className="section wrap" id="education">
-        <Heading
-          number="05"
-          label="ALWAYS LEARNING"
-          title="Education & foundations."
-        />
-        <div className="education-list">
-          {data.EducationSection.education.map((item, i) => (
-            <article className="education-row" key={item.degree}>
-              <span className="education-icon" aria-hidden="true">
-                ↗
-              </span>
-              <div>
+
+      <section className="block education-block" id="education">
+        <div className="wrap">
+          <SectionKicker index="05" label="Education" />
+          <h2>Always learning.</h2>
+          <div className="education-grid">
+            {data.EducationSection.education.map((item, i) => (
+              <article className="education-card" key={item.degree}>
+                <span className="mono-label">{item.startend}</span>
+                {i === 0 && <span className="live-pill">In progress</span>}
                 <h3>{item.degree}</h3>
-                <p>{item.institute}</p>
-                <p className="education-description">{item.description}</p>
-              </div>
-              <div className="education-date">
-                {item.startend}
-                {i === 0 && <span className="current-label">IN PROGRESS</span>}
-              </div>
+                <p className="education-place">{item.institute}</p>
+                <p>{item.description}</p>
+              </article>
+            ))}
+            <article className="education-card education-cert">
+              <span className="mono-label">Certification</span>
+              <h3>Full Stack Web Application Development</h3>
+              <p className="education-place">
+                National Vocational & Technical Training Commission
+              </p>
+              <p>Jan – Jul 2022</p>
             </article>
-          ))}
-        </div>
-        <div className="certification">
-          <span className="eyebrow">CERTIFICATION</span>
-          <div>
-            <h3>Full Stack Web Application Development</h3>
-            <p>
-              National Vocational & Technical Training Commission · Jan – Jul
-              2022
-            </p>
           </div>
         </div>
       </section>
+
       <Contact />
     </>
   );
 }
+
 function Contact() {
   return (
-    <section className="contact-section" id="contact">
-      <div className="wrap contact-grid">
-        <div>
-          <p className="eyebrow">
-            <span>06</span> / LET’S CONNECT
-          </p>
+    <section className="contact-block" id="contact">
+      <div className="wrap contact-layout">
+        <div className="contact-copy">
+          <SectionKicker index="06" label="Contact" />
           <h2>
-            Have something
+            Have a product
             <br />
-            <em>in mind?</em>
+            that needs shipping?
           </h2>
           <p>
-            A product to build, a problem to solve, or an opportunity to
-            explore. I’d love to hear about it.
+            Tell me about the problem. I’ll tell you how I’d approach the
+            build.
           </p>
-          <a className="button button-dark" href={`mailto:${profile.email}`}>
-            Start a conversation <Arrow />
+          <a className="button button-signal" href={`mailto:${profile.email}`}>
+            {profile.email}
           </a>
         </div>
-        <div className="contact-details">
-          <a href={`mailto:${profile.email}`}>
-            <span>EMAIL</span>
-            {profile.email}
-            <Arrow />
-          </a>
+        <div className="contact-links">
           <External href={social.linkdin}>
-            <span>LINKEDIN</span>Let’s connect <Arrow />
+            <span className="mono-label">LinkedIn</span>
+            Connect <Arrow />
           </External>
           <External href={social.github}>
-            <span>GITHUB</span>See what I’m building <Arrow />
+            <span className="mono-label">GitHub</span>
+            Code <Arrow />
           </External>
           <div>
-            <span>BASED IN</span>Lahore, Punjab, Pakistan
+            <span className="mono-label">Based in</span>
+            Lahore, Pakistan
           </div>
         </div>
       </div>
     </section>
   );
 }
+
 function AllProjects() {
   const [query, setQuery] = useState("");
   const visible = projects.filter((p) =>
@@ -446,28 +414,27 @@ function AllProjects() {
       .includes(query.toLowerCase()),
   );
   return (
-    <section className="wrap section subpage">
+    <section className="wrap block subpage">
       <Link className="text-link" to="/">
-        ← Back home
+        ← Home
       </Link>
-      <p className="eyebrow">THE PROJECT ARCHIVE</p>
+      <SectionKicker index="∞" label="Archive" />
       <h1>
-        A few things
+        Everything
         <br />
-        I’ve <em>built.</em>
+        I’ve built.
       </h1>
-      <p className="lead archive-description">
-        From learning platforms to business tools. A collection of my work
-        across the stack.
+      <p className="lead archive-lead">
+        Platforms, tools, and experiments across the stack.
       </p>
       <label className="search-label" htmlFor="project-search">
-        Find a project or technology
+        Filter by name or stack
       </label>
       <input
         className="project-search"
         id="project-search"
         type="search"
-        placeholder="Try React, NestJS, or inventory…"
+        placeholder="React, NestJS, inventory…"
         value={query}
         onChange={(e) => setQuery(e.target.value)}
       />
@@ -477,11 +444,11 @@ function AllProjects() {
       <ProjectList projects={visible} headingLevel={2} />
       {!visible.length && (
         <div className="empty-state">
-          <h2>No projects found.</h2>
+          <h2>No matches.</h2>
           <p>
             Try another keyword, or{" "}
             <button className="text-link" onClick={() => setQuery("")}>
-              show all projects
+              clear the filter
             </button>
             .
           </p>
@@ -490,6 +457,7 @@ function AllProjects() {
     </section>
   );
 }
+
 function ProjectDetail() {
   const { id } = useParams();
   const project = projects.find((p) => p.id === id);
@@ -512,17 +480,17 @@ function ProjectDetail() {
   if (!project) return <NotFound />;
   const d = project.projectData;
   return (
-    <div className="wrap section subpage project-detail">
+    <div className="wrap block subpage project-detail">
       <Link className="text-link" to="/projects">
         ← All projects
       </Link>
-      <p className="eyebrow">PROJECT / {id.padStart(2, "0")}</p>
+      <p className="mono-label">Project / {id.padStart(2, "0")}</p>
       <h1>{project.title}</h1>
       {d.context && <p className="project-context">{d.context}</p>}
       <p className="lead">{project.description.split(" Dummy login:")[0]}</p>
       <div className="detail-links">
         {d.liveDemo && (
-          <External className="button button-dark" href={d.liveDemo}>
+          <External className="button button-signal" href={d.liveDemo}>
             {d.liveDemo.includes("drive.google.com")
               ? "Watch demo"
               : "Visit live project"}{" "}
@@ -547,7 +515,7 @@ function ProjectDetail() {
           className="engineering-highlight"
           aria-labelledby="engineering-highlight-title"
         >
-          <p className="eyebrow">{d.highlight.label}</p>
+          <p className="mono-label">{d.highlight.label}</p>
           <h2 id="engineering-highlight-title">{d.highlight.title}</h2>
           <p>{d.highlight.description}</p>
           <p className="highlight-outcome">{d.highlight.outcome}</p>
@@ -555,7 +523,7 @@ function ProjectDetail() {
       )}
       <div className="detail-columns">
         <div>
-          <p className="eyebrow">THE OVERVIEW</p>
+          <p className="mono-label">Overview</p>
           <h2>About the project</h2>
           <p>{d.about}</p>
           {d.challenges && (
@@ -576,7 +544,7 @@ function ProjectDetail() {
           )}
         </div>
         <aside>
-          <p className="eyebrow">{d.stackLabel || "BUILT WITH"}</p>
+          <p className="mono-label">{d.stackLabel || "Built with"}</p>
           <ul className="technology-list">
             {d.technologies?.map((t) => (
               <li key={t.title}>{t.title}</li>
@@ -616,23 +584,25 @@ function ProjectDetail() {
         </dialog>
       )}
       <Link className="text-link" to="/projects">
-        ← Back to all projects
+        ← Back to archive
       </Link>
     </div>
   );
 }
+
 function NotFound() {
   return (
-    <section className="wrap section subpage">
-      <p className="eyebrow">404 / PAGE NOT FOUND</p>
-      <h1>A wrong turn.</h1>
-      <p>This page doesn’t exist. Let’s get you back to the good stuff.</p>
-      <Link className="button button-dark" to="/">
-        Back home <Arrow />
+    <section className="wrap block subpage">
+      <p className="mono-label">404</p>
+      <h1>Wrong turn.</h1>
+      <p>This page doesn’t exist.</p>
+      <Link className="button button-signal" to="/">
+        Back home
       </Link>
     </section>
   );
 }
+
 export default function App() {
   const [cameraStatus, setCameraStatus] = useState("idle");
   const camera = useRef(null);
@@ -667,14 +637,16 @@ export default function App() {
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
-      <footer className="site-footer wrap">
-        <Link className="wordmark" to="/">
-          mehroz<span>.</span>
-        </Link>
-        <p>© {new Date().getFullYear()} Mehroz Farooq</p>
-        <a className="text-link" href="#main">
-          Back to top ↑
-        </a>
+      <footer className="site-footer">
+        <div className="wrap footer-inner">
+          <Link className="wordmark" to="/">
+            mehroz<span>.</span>
+          </Link>
+          <p>© {new Date().getFullYear()} Mehroz Farooq</p>
+          <a className="text-link" href="#main">
+            Top ↑
+          </a>
+        </div>
       </footer>
     </>
   );
