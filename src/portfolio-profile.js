@@ -1,13 +1,24 @@
-// Career details from the supplied Mehroz_Farooq_Resume_v6.pdf.
+// Career details from Mehroz Farooq’s approved resume.
 export const profile = {
   email: "mehrozfarooq127@gmail.com",
   experience: [
+    {
+      company: "DXB Lookup · Dubai, UAE client",
+      role: "Full Stack Developer",
+      date: "2026 — Present",
+      location: "Remote",
+      points: [
+        "Build and maintain property and transaction dashboards, search filters, and background Excel import workflows.",
+        "Designed a PHP/MySQL pipeline to clean, deduplicate, and normalize a 10M+ record property database.",
+        "Manage staging and production deployments, including CI/CD and database migrations.",
+      ],
+    },
     {
       company: "Xihawks · AIChief",
       projectId: "11",
       projectTitle: "AIChief at Xihawks",
       role: "Full Stack Developer",
-      date: "Nov 2025 — Present",
+      date: "Nov 2025 — Nov 2026",
       location: "Lahore",
       points: [
         "Scaled a SaaS AI-tools marketplace to 30,000+ monthly users and 10,000+ daily API requests across a catalog of 12,000+ tools.",
@@ -51,23 +62,13 @@ export const profile = {
     {
       company: "Freelance / Contract",
       projectId: "12",
-      projectTitle: "Placed",
+      projectTitle: "Placed (completed 5-month contract)",
       role: "Full Stack Developer · Part-time",
-      date: "Nov 2022 — Present",
+      date: "Nov 2022 onward · Selected contracts",
       location: "Remote",
       points: [
         "Built unified RBAC dashboards and AI-powered content systems using GPT-4, Gemini, and OpenRouter, including content generation from links, PDFs, and voice.",
         "Achieved 95+ Lighthouse performance and SEO scores through caching, Redux, and React Query; collaborated in a 5–6 person team.",
-      ],
-    },
-    {
-      company: "Freelance Client · Dubai, UAE",
-      role: "Full Stack Developer · Data Engineering Project",
-      date: "2026",
-      location: "Remote",
-      points: [
-        "Designed a PHP/MySQL pipeline to clean, deduplicate, and normalize a 10M+ record property database.",
-        "Validated and restructured legacy data to enable reliable downstream reporting and migration.",
       ],
     },
   ],

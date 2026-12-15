@@ -12,14 +12,14 @@ const details = {
     category: "AI DISCOVERY & SAAS",
     role: "Full Stack Developer · Xihawks",
     summary:
-      "Developing listings, dashboards, payments, and performance improvements for a growing AI-tools marketplace.",
+      "Developed listings, dashboards, payments, and performance improvements for a growing AI-tools marketplace.",
     focus: ["Next.js", "Node.js", "MongoDB", "Redis"],
   },
   12: {
     category: "CAREER & JOB-SEARCH PLATFORM",
     role: "Next.js Developer · International team",
     summary:
-      "Integrating APIs that turn user-provided links, text, and samples into videos, PDFs, and questions.",
+      "Integrated APIs that turn user-provided links, text, and samples into videos, PDFs, and questions.",
     focus: ["Next.js", "API integration", "Content generation"],
   },
 };

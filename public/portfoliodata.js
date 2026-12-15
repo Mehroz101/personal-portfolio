@@ -269,14 +269,14 @@ export const portfolio_data = {
           "Led a multi-branch Expense Tracker with Redis and BullMQ, built WynShop (React PWA with real-time notifications and barcode scanning), migrated LoopBack 4 to Node.js/Express, and shipped a Next.js Quality Shop Marketplace with 95% SEO and speed scores.",
       },
       {
-        startend: "2026",
-        role: "Full Stack Developer — Data Engineering",
-        where: "Freelance Client (Dubai, UAE)",
+        startend: "2026 - Present",
+        role: "Full Stack Developer",
+        where: "DXB Lookup (Dubai, UAE client)",
         description:
-          "Designed and ran a PHP/MySQL data-cleaning pipeline that deduplicated and standardized a 10M+ record property database for a Dubai-based real estate client, enabling reliable downstream reporting.",
+          "Build property and transaction dashboards, search filters, and background Excel imports. Designed a PHP/MySQL data-cleaning pipeline for a 10M+ record property database.",
       },
       {
-        startend: "Nov 2025 - Present",
+        startend: "Nov 2025 - Nov 2026",
         role: "Full Stack Developer",
         where: "Xihawks (AIChief), Lahore",
         description:

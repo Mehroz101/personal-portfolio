@@ -8,7 +8,7 @@ export const aichiefProject = {
   title: "AIChief",
   img: home,
   description:
-    "An AI-tools discovery and SaaS marketplace. At Xihawks, I build full stack features, dashboards, payment integrations, and performance improvements, including a daily engagement-metrics algorithm that avoids storing generated increments in the database.",
+    "An AI-tools discovery and SaaS marketplace. At Xihawks, I built full stack features, dashboards, payment integrations, and performance improvements, including a daily engagement-metrics algorithm that avoids storing generated increments in the database.",
   tags: [
     "AIChief",
     "Xihawks",
@@ -31,9 +31,9 @@ export const aichiefProject = {
     title: "AIChief",
     banner: home,
     liveDemo: "https://aichief.com/",
-    context: "Full Stack Developer · Xihawks · Nov 2025 — Present",
+    context: "Full Stack Developer · Xihawks · Nov 2025 — Nov 2026",
     about:
-      "AIChief is an AI-tools discovery and SaaS marketplace. As a Full Stack Developer at Xihawks, I contribute across a Next.js frontend and a Node.js/Express backend with MongoDB, Redis, and BullMQ. My work includes user and admin dashboards, multistep forms, listing and ranking systems, subscription management, analytics, payment integrations, production bug fixes, and Core Web Vitals and SEO improvements. During the period covered by my résumé, the platform scaled to 30,000+ monthly users and 10,000+ daily API requests across 12,000+ listed tools.",
+      "AIChief is an AI-tools discovery and SaaS marketplace. As a Full Stack Developer at Xihawks, I contributed across a Next.js frontend and a Node.js/Express backend with MongoDB, Redis, and BullMQ. My work included user and admin dashboards, multistep forms, listing and ranking systems, subscription management, analytics, payment integrations, production bug fixes, and Core Web Vitals and SEO improvements. During the period covered by my resume, the platform scaled to 30,000+ monthly users and 10,000+ daily API requests across 12,000+ listed tools.",
     highlight: {
       label: "ENGINEERING HIGHLIGHT",
       title: "Daily engagement metrics, without storing generated increments.",

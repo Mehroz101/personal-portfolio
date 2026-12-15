@@ -126,7 +126,7 @@ function Home({ cameraStatus, onEnableCamera }) {
               Explore my work <span aria-hidden="true">↓</span>
             </a>
             <External className="text-link" href="/Mehroz_Farooq_Resume.pdf">
-              View résumé <Arrow />
+              View resume <Arrow />
             </External>
           </div>
           <div className="hero-social">
@@ -251,10 +251,10 @@ function Home({ cameraStatus, onEnableCamera }) {
               background processing to support reliable applications.
             </p>
             <p>
-              Currently, I’m a Full Stack Developer at Xihawks, working on
-              AIChief, and pursuing an MS in Artificial Intelligence at UMT
-              Lahore. I enjoy owning features end to end, reviewing code, and
-              helping other developers grow.
+              I’m currently building DXB Lookup for a Dubai client, including
+              property dashboards, search filters, and background Excel imports.
+              Previously, I worked on the AIChief marketplace at Xihawks. I’m
+              also pursuing an MS in Artificial Intelligence at UMT Lahore.
             </p>
             <External className="text-link" href={social.linkdin}>
               More about my journey <Arrow />
@@ -270,7 +270,7 @@ function Home({ cameraStatus, onEnableCamera }) {
             title="Experience that adds up."
           >
             <External className="text-link" href="/Mehroz_Farooq_Resume.pdf">
-              Full résumé <Arrow />
+              Full resume <Arrow />
             </External>
           </Heading>
           <div className="timeline">

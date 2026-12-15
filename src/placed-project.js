@@ -26,7 +26,7 @@ export const placedProject = {
     title: "Placed",
     banner: home,
     liveDemo: "https://placed.today/",
-    context: "Next.js Developer · International development team",
+    context: "Next.js Developer · Completed 5-month contract",
     about:
       "I worked on placed.today as a Next.js developer, collaborating with an international team of developers. My contribution focused on integrating APIs for content generation: turning user-provided links, text, and samples into videos, PDF documents, and questions. The current public site introduces career and job-search support, a short assessment, career guides, and a community waitlist. The screenshots below document these public pages.",
     technologies: ["Next.js", "API integration", "Content-generation APIs"].map(
